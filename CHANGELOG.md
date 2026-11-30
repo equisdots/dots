@@ -7,6 +7,7 @@
 - Fix `dots plugins enable/disable`: resolve the manifest `toggle`/`scope` and write the plugin's own `settings.json`, matching the shell scanner instead of the legacy core `settings.json → plugins.<id>.enabled`.
 - Pin xwww `v0.13.2` in `scripts/install-xwww.sh` so `dots update` and `dots system` pick up the new transitions.
 - Add `dots plugins migrate` (also run automatically) to remove the legacy core toggle mirror while preserving `plugins.<id>.config`, plus a regression test in `tests/plugins-toggle.sh`.
+- Mask `dunst.service` on install/update/reset: its static systemd unit was D-Bus activated by the first `notify-send` and held `org.freedesktop.Notifications` for the whole session, so the shell's compact, theme-following notification popups never appeared. `dots doctor` now reports the conflict, and `tests/dunst-mask.sh` covers the guard.
 
 
 All notable changes to the equisdots meta installer and updater are documented
